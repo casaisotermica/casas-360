@@ -2,112 +2,83 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Casa Isotérmica · Recorridos 360 · Loteo Alta Vista</title>
-<meta name="description" content="Recorré por dentro las casas isotérmicas a la venta en el Loteo Alta Vista, Coyhaique. Elegí una casa en el plano y entrá desde el acceso.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Casa Isotérmica · Loteo Alta Vista</title>
+<meta name="description" content="Recorrido 360 de las casas isotérmicas del Loteo Alta Vista, Coyhaique.">
+<link rel="preload" as="image" href="portada/aereo/n1200.webp">
 <style>
 @font-face{font-family:BS;src:url(portada/fonts/bigshoulders-700.woff2) format('woff2');font-weight:700;font-display:swap}
 @font-face{font-family:HG;src:url(portada/fonts/hanken-400.woff2) format('woff2');font-weight:400;font-display:swap}
 @font-face{font-family:HG;src:url(portada/fonts/hanken-600.woff2) format('woff2');font-weight:600;font-display:swap}
-:root{--papel:#ECE8E0;--grafito:#1F2124;--cobre:#B0582A;--gris:#8a857c}
+:root{--papel:#ECE8E0;--grafito:#1F2124;--cobre:#B0582A}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}html,body{margin:0;background:var(--grafito);color:var(--papel);font-family:HG,system-ui,sans-serif}
-header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px clamp(16px,4vw,48px)}
-header img{height:44px;width:auto;display:block}
-header a.wa{color:var(--grafito);background:var(--papel);text-decoration:none;font-weight:600;font-size:15px;padding:10px 16px;border-radius:999px;white-space:nowrap}
-main{padding:0 clamp(16px,4vw,48px) 40px}
-h1{font-family:BS,Impact,sans-serif;font-weight:700;font-size:clamp(40px,6.5vw,84px);line-height:.95;margin:8px 0 10px;letter-spacing:.5px}
-p.intro{max-width:620px;margin:0 0 24px;font-size:17px;line-height:1.5;color:#cfcac0}
-.zona{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(280px,1fr);gap:28px;align-items:start}
-.plano{position:relative;background:var(--papel);border-radius:6px;overflow:hidden;line-height:0}
-.plano img{width:100%;height:auto;display:block}
-.plano svg{position:absolute;inset:0;width:100%;height:100%}
-.lote{fill:#B0582A;stroke:#7a3a19;stroke-width:4;cursor:pointer;transition:fill .2s}
-.lote:hover,.lote.on,.lote:focus{outline:none;fill:#8f4521}
-.nom{font-family:BS,Impact,sans-serif;font-weight:700;font-size:28px;fill:#fff;pointer-events:none;letter-spacing:.5px}
-.casas{display:flex;flex-direction:column;gap:16px}
-.casa{display:grid;grid-template-columns:140px 1fr;gap:14px;align-items:center;background:#2a2c30;border-radius:6px;padding:10px;border:2px solid transparent;transition:border-color .2s}
-.casa.on{border-color:var(--cobre)}
-.casa .foto{width:140px;height:92px;border-radius:4px;object-fit:cover;background:#3a3c40;display:block}
-.casa .vacia{display:grid;place-items:center;font-size:12px;color:var(--gris);text-align:center;padding:6px}
-.casa h2{font-family:BS,Impact,sans-serif;font-weight:700;font-size:30px;margin:0;line-height:1}
-.casa .lt{font-size:14px;color:#b9b4aa;margin:4px 0 10px}
-.casa a.ir{display:inline-block;background:var(--cobre);color:#fff;text-decoration:none;font-weight:600;font-size:15px;padding:9px 14px;border-radius:4px}
-.casa .prox{font-size:14px;color:var(--gris)}
-.mapa{position:relative;border-radius:6px;overflow:hidden;line-height:0;margin:0 0 34px;background:#111}
-.mapa img{width:100%;height:auto;display:block}
-.mapa .et{position:absolute;transform:translate(-50%,-50%);line-height:1.2;white-space:nowrap;pointer-events:none}
-.mapa .pt{width:12px;height:12px;border-radius:50%;background:#fff;border:2px solid #1F2124;margin:0 auto 6px}
-.mapa .ciudad{font-family:BS,Impact,sans-serif;font-size:clamp(20px,3vw,38px);color:#fff;text-shadow:0 1px 8px #000}
-.mapa .tiempo{background:#1F2124e6;color:var(--papel);font-size:clamp(12px,1.4vw,16px);padding:6px 12px;border-radius:999px;border:1px solid #f7cc18}
-.mapa a.loteo{position:absolute;transform:translate(-50%,-50%);text-decoration:none;line-height:1.2;display:flex;flex-direction:column;align-items:center}
-.mapa a.loteo .anillo{width:26px;height:26px;border-radius:50%;background:var(--cobre);border:3px solid #fff;box-shadow:0 0 0 0 #B0582Aaa;animation:pulso 1.8s infinite}
-@keyframes pulso{to{box-shadow:0 0 0 18px #B0582A00}}
-.mapa a.loteo b{margin-top:8px;background:var(--cobre);color:#fff;font-family:BS,Impact,sans-serif;font-size:clamp(16px,2vw,24px);padding:5px 12px;border-radius:4px;white-space:nowrap}
-.mapa a.loteo small{margin-top:4px;color:#fff;font-size:13px;text-shadow:0 1px 6px #000}
-.mapa .cred{position:absolute;right:8px;bottom:6px;font-size:10px;color:#ffffffcc;text-shadow:0 1px 3px #000;line-height:1.2}
-@media (prefers-reduced-motion:reduce){.mapa a.loteo .anillo{animation:none}}
-h2.sec{font-family:BS,Impact,sans-serif;font-weight:700;font-size:clamp(28px,3.6vw,44px);margin:0 0 6px}
-p.sub{margin:0 0 18px;color:#cfcac0;font-size:16px}
-@media (max-width:820px){.mapa .et.tiempo-w,.mapa a.loteo small{display:none}}
-.sat{position:relative;border-radius:6px;overflow:hidden;line-height:0;background:#111}
-.sat img{width:100%;height:auto;display:block}
-.pin{position:absolute;width:0;height:0;text-decoration:none;line-height:1.2}
-.pin i{position:absolute;left:-11px;top:-11px;width:22px;height:22px;border-radius:50%;background:var(--cobre);border:3px solid #fff;box-sizing:border-box;box-shadow:0 0 0 0 #B0582Aaa;animation:pulso 1.8s infinite}
-.pin b{position:absolute;left:16px;top:-15px;white-space:nowrap;background:var(--cobre);color:#fff;font-family:BS,Impact,sans-serif;font-weight:700;font-size:clamp(15px,1.7vw,22px);padding:3px 10px;border-radius:4px;box-shadow:0 2px 8px #0008}
-.pin.izq b{left:auto;right:16px}
-.pin:hover b,.pin.on b,.pin:focus-visible b{background:#fff;color:var(--cobre)}
-@keyframes pulso{to{box-shadow:0 0 0 16px #B0582A00}}
-@media (prefers-reduced-motion:reduce){.pin i{animation:none}}
-@media (max-width:820px){.pin.izq b{right:auto;left:-14px;top:14px}}
-.sat .cred{position:absolute;right:6px;bottom:5px;font-size:10px;color:#fff;text-shadow:0 1px 3px #000;line-height:1.2}
-footer{padding:0 clamp(16px,4vw,48px) 28px;font-size:13px;color:var(--gris)}
-@media (max-width:820px){.zona{grid-template-columns:1fr}header img{height:36px}header a.wa{font-size:14px;padding:9px 13px}.nom{font-size:34px}}
+html,body{margin:0;height:100%;overflow:hidden;background:#0e1a2c;color:#fff;font-family:HG,system-ui,sans-serif}
+#mapa{position:fixed;inset:0;overflow:hidden}
+#mapa img{position:absolute;left:50%;top:50%;transform-origin:0 0;will-change:transform,opacity;max-width:none;user-select:none;-webkit-user-drag:none}
+.vel{position:fixed;inset:0;pointer-events:none;background:linear-gradient(#0009,#0000 24%,#0000 72%,#0008)}
+header{position:fixed;z-index:5;left:0;right:0;top:0;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:calc(16px + env(safe-area-inset-top)) clamp(16px,3vw,40px) 0}
+header img{height:clamp(46px,7vh,68px);width:auto;display:block}
+.wa{background:var(--papel);color:var(--grafito);text-decoration:none;font-weight:600;font-size:15px;padding:12px 18px;border-radius:999px;white-space:nowrap}
+.tit{position:fixed;z-index:4;left:0;right:0;top:calc(clamp(46px,7vh,68px) + 34px + env(safe-area-inset-top));text-align:center;padding:0 16px;pointer-events:none;text-shadow:0 2px 16px #000a}
+.tit h1{font-family:BS,Impact,sans-serif;font-weight:700;font-size:clamp(38px,6vw,76px);line-height:1;margin:0}
+.tit p{margin:6px 0 0;font-size:clamp(16px,1.6vw,20px)}
+.guia{position:fixed;z-index:5;left:50%;bottom:calc(34px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--papel);color:var(--grafito);font-weight:600;font-size:clamp(15px,1.5vw,18px);line-height:1.3;padding:13px 20px;border-radius:8px;text-align:center;width:max-content;max-width:calc(100vw - 32px)}
+.pin{position:absolute;z-index:3;left:0;top:0;width:0;height:0;border:0;padding:0;background:none;font:inherit;color:#fff;text-decoration:none;cursor:pointer}
+.pin i{position:absolute;left:-17px;top:-17px;width:34px;height:34px;border-radius:50%;background:var(--cobre);border:4px solid #fff;animation:p 1.8s infinite}
+.pin::before{content:"";position:absolute;left:-30px;top:-30px;width:60px;height:60px}
+.pin b{position:absolute;left:24px;top:-20px;height:40px;line-height:40px;padding:0 13px;border-radius:5px;background:var(--cobre);font-family:BS,Impact,sans-serif;font-size:24px;white-space:nowrap;box-shadow:0 3px 12px #0008}
+.pin.izq b{left:auto;right:24px}
+.pin:hover b,.pin:focus-visible b{background:#fff;color:var(--cobre)}
+.pin.pr i{background:#5d5a55}.pin.pr b{background:#4a4844}
+@keyframes p{0%{box-shadow:0 0 0 0 #fffb}100%{box-shadow:0 0 0 24px #fff0}}
+.fin{opacity:0;visibility:hidden;transition:opacity .7s}
+.listo .fin{opacity:1;visibility:visible}
+#saltar{position:fixed;z-index:6;right:clamp(16px,3vw,40px);bottom:calc(30px + env(safe-area-inset-bottom));background:#0007;border:1px solid #fff9;color:#fff;font:600 15px HG,sans-serif;padding:11px 17px;border-radius:999px;cursor:pointer}
+.listo #saltar{display:none}
+.cred{position:fixed;z-index:4;left:0;right:0;bottom:calc(6px + env(safe-area-inset-bottom));text-align:center;font-size:10px;line-height:1.3;color:#fffc;text-shadow:0 1px 3px #000;padding:0 10px}
+.cred a{color:inherit}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media(max-width:700px){.wa{font-size:14px;padding:11px 14px}.pin b{font-size:20px;height:34px;line-height:34px;top:-17px}.pin.bg b{left:auto;right:20px}.pin.nc b{left:-24px;right:auto;top:22px}}
+@media(prefers-reduced-motion:reduce){.pin i{animation:none}}
 </style>
 </head>
 <body>
-<header>
-  <img src="portada/img/logo.png" alt="Casa Isotérmica Inmobiliaria">
-  <a class="wa" href="https://wa.me/56991416523">Consulta +56 9 9141 6523</a>
-</header>
-<main>
-  <h1>Recorré las casas<br>por dentro</h1>
-  <p class="intro">Loteo Alta Vista, a unos 15 minutos de la Plaza de Armas de Coyhaique. Tocá una casa en la foto y entrá desde el acceso: adentro te movés con las flechas, ambiente por ambiente.</p>
-  <div class="zona">
-    <div class="sat">
-      <img src="portada/img/loteo_sat.webp" width="1320" height="1160" alt="Vista satelital del Loteo Alta Vista con las tres casas a la venta marcadas">
-      <a class="pin izq" data-c="nueva-coyhaique" href="#c-nueva-coyhaique" style="left:29.03%;top:76.5%"><i></i><b>Nueva Coyhaique</b></a>
-      <a class="pin" data-c="los-nires" href="los-nires/" style="left:34.35%;top:74.91%"><i></i><b>Los Ñires</b></a>
-      <a class="pin" data-c="baguales" href="#c-baguales" style="left:55.26%;top:42.52%"><i></i><b>Baguales</b></a>
-      <div class="cred">Imagen: Google · ©2026 Airbus, CNES / Airbus, Maxar Technologies</div>
-    </div>
-    <div class="casas">
-      <div class="casa" data-c="los-nires">
-        <img class="foto" src="portada/img/nires.webp" alt="Fachada de Casa Los Ñires" loading="lazy">
-        <div><h2>Los Ñires</h2><div class="lt">Lote C70 · 3 dormitorios · 2 baños</div><a class="ir" href="los-nires/">Entrar al recorrido</a></div>
-      </div>
-      <div class="casa" id="c-baguales" data-c="baguales">
-        <img class="foto" src="portada/img/baguales.webp" alt="Casa Baguales al atardecer" loading="lazy">
-        <div><h2>Baguales</h2><div class="lt">Lote C54 · 3 dormitorios · 3 baños</div><span class="prox">Recorrido 360 en preparación</span></div>
-      </div>
-      <div class="casa" id="c-nueva-coyhaique" data-c="nueva-coyhaique">
-        <div class="foto vacia">Imágenes en preparación</div>
-        <div><h2>Nueva Coyhaique</h2><div class="lt">Lote C69 · 3 dormitorios · 3 baños</div><span class="prox">Recorrido 360 en preparación</span></div>
-      </div>
-    </div>
-  </div>
-</main>
-<footer>Diseñamos casas para la Patagonia. · Imágenes referenciales.</footer>
+<div id="mapa"></div>
+<div class="vel"></div>
+<header><img src="portada/img/logo.png" alt="Casa Isotérmica Inmobiliaria"><a class="wa" href="https://wa.me/56991416523" target="_blank" rel="noopener">Consulta</a></header>
+<div class="tit fin"><h1>Loteo Alta Vista</h1><p>Coyhaique · Recorre las casas isotérmicas por dentro</p></div>
+<div class="guia fin" id="guia" role="status">Toca un punto para entrar a la casa</div>
+<button id="saltar" type="button">Saltar</button>
+<div class="cred">Vista del loteo: imagen 3D referencial. Satélite: <a href="https://cloudless.eox.at" target="_blank" rel="noopener">EOxCloudless</a> de EOX (Copernicus Sentinel 2016 modificado), <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, editado</div>
 <script>
-const listo={'los-nires':'los-nires/'};
-const marcar=c=>document.querySelectorAll('[data-c]').forEach(e=>e.classList.toggle('on',e.dataset.c===c));
-document.querySelectorAll('.lote').forEach(p=>{
-  const ir=()=>{const c=p.dataset.c; if(listo[c]) location.href=listo[c]; else {marcar(c);document.querySelector('.casa[data-c="'+c+'"]').scrollIntoView({behavior:'smooth',block:'nearest'})}};
-  p.addEventListener('click',ir); p.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();ir()}});
-  p.addEventListener('mouseenter',()=>marcar(p.dataset.c)); p.addEventListener('mouseleave',()=>marcar(''));
-});
-document.querySelectorAll('.pin').forEach(p=>{p.addEventListener('mouseenter',()=>marcar(p.dataset.c));p.addEventListener('mouseleave',()=>marcar(''));if(!listo[p.dataset.c])p.addEventListener('click',e=>{e.preventDefault();marcar(p.dataset.c);document.getElementById('c-'+p.dataset.c).scrollIntoView({behavior:'smooth',block:'nearest'})})});
-document.querySelectorAll('.casa').forEach(k=>{k.addEventListener('mouseenter',()=>marcar(k.dataset.c));k.addEventListener('mouseleave',()=>marcar(''))});
+// Metros desde el centro del satélite (x al este, y al norte)
+const movil=Math.min(innerWidth,innerHeight)<600;
+const N=[['n1200',1200e3,1960,1740,0,0],['n240',240e3,1960,1740,0,0],['n48',48e3,1960,1740,0,0],['n10',10e3,1960,1740,0,0],['A2400',2400,2000,2000,0,0],[movil?'A900_m':'A900',900,movil?1500:2700,movil?1500:2700,110,-120]];
+const CASAS=[['Los Ñires','los-nires/',77.8,-261.9,''],['Nueva Coyhaique',null,26.9,-272.1,'izq nc'],['Baguales',null,260.1,-8.8,'bg']];
+const mapa=document.getElementById('mapa'),raiz=document.documentElement;
+const im=N.map((n,i)=>{const e=new Image();e.alt='';e.src='portada/aereo/'+n[0]+'.webp';e.style.width=n[2]+'px';e.style.height=n[3]+'px';e.style.zIndex=0;if(i){const g='#0000,#000 16%,#000 84%,#0000';if(i<5||1){e.style.maskImage=e.style.webkitMaskImage=`linear-gradient(90deg,${g}),linear-gradient(${g})`;e.style.maskComposite='intersect';e.style.webkitMaskComposite='source-in'}}mapa.append(e);return e});
+const pins=CASAS.map(c=>{const a=document.createElement(c[1]?'a':'button');if(c[1])a.href=c[1];a.className='pin fin '+c[4]+(c[1]?'':' pr');a.innerHTML='<i></i><b>'+c[0]+'</b>';if(!c[1])a.onclick=()=>{guia.textContent='El recorrido de '+c[0]+' está en preparación';clearTimeout(a.t);a.t=setTimeout(()=>guia.textContent='Toca un punto para entrar a la casa',3500)};mapa.append(a);return a});
+// encuadre final: las tres casas a la vista y sin salir de la imagen de detalle
+function meta(){const w=innerWidth,h=innerHeight,arr=document.querySelector('.tit').getBoundingClientRect().bottom+34,aba=h-150;
+ let e=Math.min((w-(w<700?130:460))/234,(aba-arr)/264);e=Math.max(e,w/840,h/840);
+ const x=w<700?150:143,y=-8.8-(h/2-arr)/e;const my=h/2/e;return{e,x,y:Math.min(330-my-10,Math.max(-570+my+10,y))}}
+let cam;
+function pintar(c){cam=c;const w=innerWidth,h=innerHeight;
+ N.forEach((n,i)=>{const s=c.e*n[1]/n[2],a=n[1]*c.e/w;// cuánto ocupa en pantalla
+  const o=i?Math.max(0,Math.min(1,(a-.12)/.45)):1;const sig=N[i+1],tapa=sig&&sig[1]*c.e>Math.max(w,h)*1.75;
+  const e=im[i];e.style.visibility=(o&&!tapa&&s<60)?'visible':'hidden';e.style.opacity=o;
+  e.style.transform=`translate(${(n[4]-c.x)*c.e-n[2]*s/2}px,${-(n[5]-c.y)*c.e-n[3]*s/2}px) scale(${s})`});
+ pins.forEach((p,i)=>p.style.transform=`translate(${w/2+(CASAS[i][2]-c.x)*c.e}px,${h/2-(CASAS[i][3]-c.y)*c.e}px)`)}
+function fin(){hecho=true;pintar(meta());raiz.classList.add('listo')}
+let hecho=false;const e0=()=>Math.max(innerWidth/1200e3,innerHeight/1065e3)*1.04;
+pintar({e:e0(),x:0,y:0});
+function bajar(){const D=6800,m=meta(),a=Math.log(e0()),b=Math.log(m.e);let t0;
+ const paso=t=>{if(hecho)return;t0??=t;const u=Math.min(1,(t-t0)/D),s=u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2,q=u*.35+s*.65;const e=Math.exp(a+(b-a)*q),k=Math.min(1,Math.pow(e/m.e,.6));pintar({e,x:m.x*k+0,y:m.y*k});u<1?requestAnimationFrame(paso):fin()};requestAnimationFrame(paso)}
+document.fonts?.ready.then(()=>{if(hecho)pintar(meta())});saltar.onclick=fin;addEventListener('resize',()=>{if(hecho)pintar(meta())});
+let visto=false;try{visto=sessionStorage.getItem('v')||location.hash==='#loteo';sessionStorage.setItem('v',1)}catch(e){}
+if(visto||matchMedia('(prefers-reduced-motion:reduce)').matches)fin();
+else Promise.race([Promise.allSettled(im.map(i=>i.decode())),new Promise(r=>setTimeout(r,6000))]).then(()=>setTimeout(()=>{if(!hecho)bajar()},500));
+window.__p=pintar;window.__m=meta;window.__e0=e0;
 </script>
 </body>
 </html>
