@@ -50,6 +50,17 @@ p.intro{max-width:620px;margin:0 0 24px;font-size:17px;line-height:1.5;color:#cf
 h2.sec{font-family:BS,Impact,sans-serif;font-weight:700;font-size:clamp(28px,3.6vw,44px);margin:0 0 6px}
 p.sub{margin:0 0 18px;color:#cfcac0;font-size:16px}
 @media (max-width:820px){.mapa .et.tiempo-w,.mapa a.loteo small{display:none}}
+.sat{position:relative;border-radius:6px;overflow:hidden;line-height:0;background:#111}
+.sat img{width:100%;height:auto;display:block}
+.pin{position:absolute;width:0;height:0;text-decoration:none;line-height:1.2}
+.pin i{position:absolute;left:-11px;top:-11px;width:22px;height:22px;border-radius:50%;background:var(--cobre);border:3px solid #fff;box-sizing:border-box;box-shadow:0 0 0 0 #B0582Aaa;animation:pulso 1.8s infinite}
+.pin b{position:absolute;left:16px;top:-15px;white-space:nowrap;background:var(--cobre);color:#fff;font-family:BS,Impact,sans-serif;font-weight:700;font-size:clamp(15px,1.7vw,22px);padding:3px 10px;border-radius:4px;box-shadow:0 2px 8px #0008}
+.pin.izq b{left:auto;right:16px}
+.pin:hover b,.pin.on b,.pin:focus-visible b{background:#fff;color:var(--cobre)}
+@keyframes pulso{to{box-shadow:0 0 0 16px #B0582A00}}
+@media (prefers-reduced-motion:reduce){.pin i{animation:none}}
+@media (max-width:820px){.pin.izq b{right:auto;left:-14px;top:14px}}
+.sat .cred{position:absolute;right:6px;bottom:5px;font-size:10px;color:#fff;text-shadow:0 1px 3px #000;line-height:1.2}
 footer{padding:0 clamp(16px,4vw,48px) 28px;font-size:13px;color:var(--gris)}
 @media (max-width:820px){.zona{grid-template-columns:1fr}header img{height:36px}header a.wa{font-size:14px;padding:9px 13px}.nom{font-size:34px}}
 </style>
@@ -61,38 +72,25 @@ footer{padding:0 clamp(16px,4vw,48px) 28px;font-size:13px;color:var(--gris)}
 </header>
 <main>
   <h1>Recorré las casas<br>por dentro</h1>
-  <p class="intro">Loteo Alta Vista, a minutos de Coyhaique. Elegí una casa y entrá desde el acceso: adentro te movés con las flechas, ambiente por ambiente.</p>
-  <div class="mapa">
-    <img src="portada/img/ubicacion.webp" srcset="portada/img/ubicacion_m.webp 1200w, portada/img/ubicacion.webp 2400w" sizes="(max-width:820px) 100vw, 1300px" width="2400" height="1350" alt="Vista satelital de Coyhaique con el camino desde la Plaza de Armas hasta el Loteo Alta Vista">
-    <div class="et" style="left:9.3%;top:36%"><div class="pt"></div><span class="ciudad">Coyhaique</span></div>
-    <div class="et tiempo-w" style="left:48%;top:51%"><span class="tiempo">≈ 15 min en auto · 8,7 km de la Plaza de Armas</span></div>
-    <a class="loteo" href="#casas" style="left:81%;top:61.5%"><span class="anillo"></span><b>Loteo Alta Vista</b><small>Tocá para ver las casas</small></a>
-    <div class="cred">Imágenes satelitales: Google, Airbus, CNES, Landsat / Copernicus, Maxar Technologies · Ruta según Google Maps</div>
-  </div>
-  <h2 class="sec" id="casas">Las casas a la venta</h2>
-  <p class="sub">Tocá una casa en el plano del loteo.</p>
+  <p class="intro">Loteo Alta Vista, a unos 15 minutos de la Plaza de Armas de Coyhaique. Tocá una casa en la foto y entrá desde el acceso: adentro te movés con las flechas, ambiente por ambiente.</p>
   <div class="zona">
-    <div class="plano">
-      <img src="portada/img/loteo_zona.webp" width="1090" height="854" alt="Plano del Loteo Alta Vista con las casas a la venta marcadas">
-      <svg viewBox="0 0 1090 854" aria-label="Casas a la venta en el plano">
-        <polygon class="lote" data-c="baguales" tabindex="0" role="link" aria-label="Casa Baguales, lote C54" points="820.1,179.1 807.0,369.0 924.0,374.0 936.1,190.1"/>
-        <polygon class="lote" data-c="los-nires" tabindex="0" role="link" aria-label="Casa Los Ñires, lote C70" points="328.0,579.1 280.0,577.0 245.0,567.0 201.0,814.9 290.1,812.9 321.9,658.0 317.0,626.9"/>
-        <polygon class="lote" data-c="nueva-coyhaique" tabindex="0" role="link" aria-label="Casa Nueva Coyhaique, lote C69" points="176.1,544.0 166.0,549.0 133.0,616.9 135.0,815.9 196.0,814.9 241.1,566.0"/>
-        <text class="nom" x="871" y="287" text-anchor="middle" transform="rotate(-87 871 277)">Baguales</text>
-        <text class="nom" x="270" y="700" text-anchor="middle" transform="rotate(-80 270 690)">Los Ñires</text>
-        <text class="nom" x="180" y="690" text-anchor="middle" transform="rotate(-82 180 680)">Nueva Coyhaique</text>
-      </svg>
+    <div class="sat">
+      <img src="portada/img/loteo_sat.webp" width="1320" height="1160" alt="Vista satelital del Loteo Alta Vista con las tres casas a la venta marcadas">
+      <a class="pin izq" data-c="nueva-coyhaique" href="#c-nueva-coyhaique" style="left:29.03%;top:76.5%"><i></i><b>Nueva Coyhaique</b></a>
+      <a class="pin" data-c="los-nires" href="los-nires/" style="left:34.35%;top:74.91%"><i></i><b>Los Ñires</b></a>
+      <a class="pin" data-c="baguales" href="#c-baguales" style="left:55.26%;top:42.52%"><i></i><b>Baguales</b></a>
+      <div class="cred">Imagen: Google · ©2026 Airbus, CNES / Airbus, Maxar Technologies</div>
     </div>
     <div class="casas">
       <div class="casa" data-c="los-nires">
         <img class="foto" src="portada/img/nires.webp" alt="Fachada de Casa Los Ñires" loading="lazy">
         <div><h2>Los Ñires</h2><div class="lt">Lote C70 · 3 dormitorios · 2 baños</div><a class="ir" href="los-nires/">Entrar al recorrido</a></div>
       </div>
-      <div class="casa" data-c="baguales">
+      <div class="casa" id="c-baguales" data-c="baguales">
         <img class="foto" src="portada/img/baguales.webp" alt="Casa Baguales al atardecer" loading="lazy">
         <div><h2>Baguales</h2><div class="lt">Lote C54 · 3 dormitorios · 3 baños</div><span class="prox">Recorrido 360 en preparación</span></div>
       </div>
-      <div class="casa" data-c="nueva-coyhaique">
+      <div class="casa" id="c-nueva-coyhaique" data-c="nueva-coyhaique">
         <div class="foto vacia">Imágenes en preparación</div>
         <div><h2>Nueva Coyhaique</h2><div class="lt">Lote C69 · 3 dormitorios · 3 baños</div><span class="prox">Recorrido 360 en preparación</span></div>
       </div>
@@ -108,6 +106,7 @@ document.querySelectorAll('.lote').forEach(p=>{
   p.addEventListener('click',ir); p.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();ir()}});
   p.addEventListener('mouseenter',()=>marcar(p.dataset.c)); p.addEventListener('mouseleave',()=>marcar(''));
 });
+document.querySelectorAll('.pin').forEach(p=>{p.addEventListener('mouseenter',()=>marcar(p.dataset.c));p.addEventListener('mouseleave',()=>marcar(''));if(!listo[p.dataset.c])p.addEventListener('click',e=>{e.preventDefault();marcar(p.dataset.c);document.getElementById('c-'+p.dataset.c).scrollIntoView({behavior:'smooth',block:'nearest'})})});
 document.querySelectorAll('.casa').forEach(k=>{k.addEventListener('mouseenter',()=>marcar(k.dataset.c));k.addEventListener('mouseleave',()=>marcar(''))});
 </script>
 </body>
