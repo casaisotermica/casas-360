@@ -29,10 +29,14 @@ html,body{margin:0;height:100%;background:var(--n);font-family:system-ui,-apple-
 .ir{width:46px;height:46px;margin:0;border-radius:50%;background:#17130fb0;border:2px solid var(--c);box-sizing:border-box;cursor:pointer}
 .ir::before{content:"";position:absolute;left:14px;top:17px;width:12px;height:12px;border:solid var(--c);border-width:3px 0 0 3px;transform:rotate(45deg);box-sizing:border-box}
 .ir span{position:absolute;top:50px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:13px;background:#17130fc9;padding:4px 9px;border-radius:12px}
+.lo{position:fixed;right:14px;top:56px;z-index:5;background:#17130fb8;color:var(--c);border:1px solid #f4efe855;text-decoration:none;font-size:14px;padding:8px 13px;border-radius:22px;display:none}
+@media(max-width:760px){.lo{top:12px}}
 button:focus-visible,a:focus-visible{outline:3px solid var(--a);outline-offset:2px}
 </style>
 <div class="t"><small>Casa Los Ñires</small><b id="amb"></b></div>
 <a class="wa" href="https://wa.me/56991416523" target="_blank" rel="noopener">Consulta +56 9 9141 6523</a>
+<a class="lo" id="lo" href="../">← Ver loteo</a>
+<script>if(/github\.io$/.test(location.hostname))document.getElementById("lo").style.display="block"</script>
 <div class="p" id="plano" aria-label="Plano de la casa"></div>
 <nav class="m" id="menu" aria-label="Ambientes"></nav>
 <script src="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.js"></script>

@@ -1,6 +1,89 @@
 <!DOCTYPE html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Casa Isotérmica · Recorridos 360</title>
-<meta http-equiv="refresh" content="0; url=los-nires/">
-<style>body{font-family:system-ui,sans-serif;background:#1d1f21;color:#eee;display:grid;place-items:center;height:100vh;margin:0}a{color:#d9a53c}</style>
-</head><body><p>Abriendo el recorrido… <a href="los-nires/">Casa Los Ñires</a></p></body></html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Casa Isotérmica · Recorridos 360 · Loteo Alta Vista</title>
+<meta name="description" content="Recorré por dentro las casas isotérmicas a la venta en el Loteo Alta Vista, Coyhaique. Elegí una casa en el plano y entrá desde el acceso.">
+<style>
+@font-face{font-family:BS;src:url(portada/fonts/bigshoulders-700.woff2) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:HG;src:url(portada/fonts/hanken-400.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:HG;src:url(portada/fonts/hanken-600.woff2) format('woff2');font-weight:600;font-display:swap}
+:root{--papel:#ECE8E0;--grafito:#1F2124;--cobre:#B0582A;--gris:#8a857c}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--grafito);color:var(--papel);font-family:HG,system-ui,sans-serif}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px clamp(16px,4vw,48px)}
+header img{height:44px;width:auto;display:block}
+header a.wa{color:var(--grafito);background:var(--papel);text-decoration:none;font-weight:600;font-size:15px;padding:10px 16px;border-radius:999px;white-space:nowrap}
+main{padding:0 clamp(16px,4vw,48px) 40px}
+h1{font-family:BS,Impact,sans-serif;font-weight:700;font-size:clamp(40px,6.5vw,84px);line-height:.95;margin:8px 0 10px;letter-spacing:.5px}
+p.intro{max-width:620px;margin:0 0 24px;font-size:17px;line-height:1.5;color:#cfcac0}
+.zona{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(280px,1fr);gap:28px;align-items:start}
+.plano{position:relative;background:var(--papel);border-radius:6px;overflow:hidden;line-height:0}
+.plano img{width:100%;height:auto;display:block}
+.plano svg{position:absolute;inset:0;width:100%;height:100%}
+.lote{fill:#B0582A;stroke:#7a3a19;stroke-width:4;cursor:pointer;transition:fill .2s}
+.lote:hover,.lote.on,.lote:focus{outline:none;fill:#8f4521}
+.nom{font-family:BS,Impact,sans-serif;font-weight:700;font-size:28px;fill:#fff;pointer-events:none;letter-spacing:.5px}
+.casas{display:flex;flex-direction:column;gap:16px}
+.casa{display:grid;grid-template-columns:140px 1fr;gap:14px;align-items:center;background:#2a2c30;border-radius:6px;padding:10px;border:2px solid transparent;transition:border-color .2s}
+.casa.on{border-color:var(--cobre)}
+.casa .foto{width:140px;height:92px;border-radius:4px;object-fit:cover;background:#3a3c40;display:block}
+.casa .vacia{display:grid;place-items:center;font-size:12px;color:var(--gris);text-align:center;padding:6px}
+.casa h2{font-family:BS,Impact,sans-serif;font-weight:700;font-size:30px;margin:0;line-height:1}
+.casa .lt{font-size:14px;color:#b9b4aa;margin:4px 0 10px}
+.casa a.ir{display:inline-block;background:var(--cobre);color:#fff;text-decoration:none;font-weight:600;font-size:15px;padding:9px 14px;border-radius:4px}
+.casa .prox{font-size:14px;color:var(--gris)}
+footer{padding:0 clamp(16px,4vw,48px) 28px;font-size:13px;color:var(--gris)}
+@media (max-width:820px){.zona{grid-template-columns:1fr}header img{height:36px}header a.wa{font-size:14px;padding:9px 13px}.nom{font-size:34px}}
+</style>
+</head>
+<body>
+<header>
+  <img src="portada/img/logo.png" alt="Casa Isotérmica Inmobiliaria">
+  <a class="wa" href="https://wa.me/56991416523">Consulta +56 9 9141 6523</a>
+</header>
+<main>
+  <h1>Loteo Alta Vista<br>Coyhaique</h1>
+  <p class="intro">Elegí una casa en el plano y entrá desde el acceso. Adentro te movés con las flechas, ambiente por ambiente.</p>
+  <div class="zona">
+    <div class="plano">
+      <img src="portada/img/loteo_zona.webp" width="1090" height="854" alt="Plano del Loteo Alta Vista con las casas a la venta marcadas">
+      <svg viewBox="0 0 1090 854" aria-label="Casas a la venta en el plano">
+        <polygon class="lote" data-c="baguales" tabindex="0" role="link" aria-label="Casa Baguales, lote C54" points="820.1,179.1 807.0,369.0 924.0,374.0 936.1,190.1"/>
+        <polygon class="lote" data-c="los-nires" tabindex="0" role="link" aria-label="Casa Los Ñires, lote C70" points="328.0,579.1 280.0,577.0 245.0,567.0 201.0,814.9 290.1,812.9 321.9,658.0 317.0,626.9"/>
+        <polygon class="lote" data-c="nueva-coyhaique" tabindex="0" role="link" aria-label="Casa Nueva Coyhaique, lote C69" points="176.1,544.0 166.0,549.0 133.0,616.9 135.0,815.9 196.0,814.9 241.1,566.0"/>
+        <text class="nom" x="871" y="287" text-anchor="middle" transform="rotate(-87 871 277)">Baguales</text>
+        <text class="nom" x="270" y="700" text-anchor="middle" transform="rotate(-80 270 690)">Los Ñires</text>
+        <text class="nom" x="180" y="690" text-anchor="middle" transform="rotate(-82 180 680)">Nueva Coyhaique</text>
+      </svg>
+    </div>
+    <div class="casas">
+      <div class="casa" data-c="los-nires">
+        <img class="foto" src="portada/img/nires.webp" alt="Fachada de Casa Los Ñires" loading="lazy">
+        <div><h2>Los Ñires</h2><div class="lt">Lote C70 · 3 dormitorios · 2 baños</div><a class="ir" href="los-nires/">Entrar al recorrido</a></div>
+      </div>
+      <div class="casa" data-c="baguales">
+        <img class="foto" src="portada/img/baguales.webp" alt="Casa Baguales al atardecer" loading="lazy">
+        <div><h2>Baguales</h2><div class="lt">Lote C54 · 3 dormitorios · 3 baños</div><span class="prox">Recorrido 360 en preparación</span></div>
+      </div>
+      <div class="casa" data-c="nueva-coyhaique">
+        <div class="foto vacia">Imágenes en preparación</div>
+        <div><h2>Nueva Coyhaique</h2><div class="lt">Lote C69 · 3 dormitorios · 3 baños</div><span class="prox">Recorrido 360 en preparación</span></div>
+      </div>
+    </div>
+  </div>
+</main>
+<footer>Diseñamos casas para la Patagonia. · Imágenes referenciales.</footer>
+<script>
+const listo={'los-nires':'los-nires/'};
+const marcar=c=>document.querySelectorAll('[data-c]').forEach(e=>e.classList.toggle('on',e.dataset.c===c));
+document.querySelectorAll('.lote').forEach(p=>{
+  const ir=()=>{const c=p.dataset.c; if(listo[c]) location.href=listo[c]; else {marcar(c);document.querySelector('.casa[data-c="'+c+'"]').scrollIntoView({behavior:'smooth',block:'nearest'})}};
+  p.addEventListener('click',ir); p.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();ir()}});
+  p.addEventListener('mouseenter',()=>marcar(p.dataset.c)); p.addEventListener('mouseleave',()=>marcar(''));
+});
+document.querySelectorAll('.casa').forEach(k=>{k.addEventListener('mouseenter',()=>marcar(k.dataset.c));k.addEventListener('mouseleave',()=>marcar(''))});
+</script>
+</body>
+</html>
