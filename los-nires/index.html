@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Casa Los Ñires · Recorrido 360</title>
+<meta name="claude:search" content="Recorrido virtual 360 de la Casa Los Ñires. Se gira cada ambiente arrastrando y se pasa de uno a otro con flechas, con el menú de ambientes o con el plano. Tour virtual, showroom, panorama interactivo.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.css">
+<style>
+:root{--n:#17130f;--c:#f4efe8;--a:#c98f4e}
+html,body{margin:0;height:100%;background:var(--n);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--c);overflow:hidden}
+#v{position:fixed;inset:0}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<div id="v"></div>
+<style>
+.t{position:fixed;left:58px;top:10px;z-index:5;text-shadow:0 1px 6px #000a;pointer-events:none}
+.t small{display:block;font-size:12px;opacity:.9}
+.t b{font-family:Georgia,serif;font-weight:400;font-size:25px;line-height:1.15}
+.wa{position:fixed;right:14px;top:12px;z-index:5;background:var(--c);color:var(--n);text-decoration:none;font-size:14px;padding:9px 14px;border-radius:22px}
+.m{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;gap:6px;overflow-x:auto;padding:10px 14px 14px;background:linear-gradient(#17130f00,#17130fcc);scrollbar-width:none}
+.m::-webkit-scrollbar{display:none}
+.m button{flex:none;border:1px solid #f4efe855;border-radius:20px;background:#17130fb8;color:var(--c);font:inherit;font-size:14px;padding:9px 14px;cursor:pointer}
+.m button[aria-current=true]{background:var(--c);color:var(--n);border-color:var(--c)}
+.m button.esp{border-color:var(--a);animation:e 1s infinite alternate}@keyframes e{to{opacity:.55}}
+.p{position:fixed;right:14px;bottom:74px;z-index:5;width:min(330px,34vw);background:#17130fc9;border-radius:10px;padding:10px}
+.p svg{display:block;width:100%;height:auto}
+.p .r{fill:#f4efe81a;stroke:#f4efe8aa;stroke-width:.09}
+.p g{cursor:pointer}.p circle{fill:var(--c)}.p g[data-on="1"] circle{fill:var(--a);r:.55px}
+.p g:hover circle{fill:var(--a)}
+@media(max-width:760px){.p{display:none}.t b{font-size:21px}.wa{top:auto;bottom:70px}}
+.ir{width:46px;height:46px;margin:0;border-radius:50%;background:#17130fb0;border:2px solid var(--c);box-sizing:border-box;cursor:pointer}
+.ir::before{content:"";position:absolute;left:14px;top:17px;width:12px;height:12px;border:solid var(--c);border-width:3px 0 0 3px;transform:rotate(45deg);box-sizing:border-box}
+.ir span{position:absolute;top:50px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:13px;background:#17130fc9;padding:4px 9px;border-radius:12px}
+button:focus-visible,a:focus-visible{outline:3px solid var(--a);outline-offset:2px}
+</style>
+<div class="t"><small>Casa Los Ñires</small><b id="amb"></b></div>
+<a class="wa" href="https://wa.me/56991416523" target="_blank" rel="noopener">Consulta +56 9 9141 6523</a>
+<div class="p" id="plano" aria-label="Plano de la casa"></div>
+<nav class="m" id="menu" aria-label="Ambientes"></nav>
+<script src="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.js"></script>
+<script>
+// AMBIENTES: nombre, punto de cámara (metros), hacia dónde mira al entrar, pasos a otros ambientes [destino, x, y, altura]
+const A={"exterior": {"n": "Exterior · Acceso", "p": [13.0, -12.0], "y": -90.0, "ir": [["hall", 16.1, 0.75, 1.0]]}, "living": {"n": "Living", "p": [12.75, 2.35], "y": 90.7, "ir": [["comedor", 14.0, 4.6, 0.4], ["tv", 10.44, 3.2], ["hall", 14.85, 3.1]]}, "comedor": {"n": "Comedor", "p": [14.2, 5.75], "y": 37.5, "ir": [["living", 12.9, 0.8, 0.5], ["cocina", 17.6, 4.75, 0.7]]}, "cocina": {"n": "Cocina", "p": [18.15, 5.0], "y": -159.1, "ir": [["comedor", 14.3, 4.75, 0.6], ["logia", 18.2, 4.0, 0.7]]}, "tv": {"n": "Sala de TV", "p": [8.6, 1.85], "y": 14.0, "ir": [["living", 10.44, 3.2], ["dorm2", 6.8, 3.75], ["dorm3", 7.9, 3.75], ["dormitorio", 5.4, 3.0, 1.3], ["bano", 6.7, 2.75, 0.4]]}, "dormitorio": {"n": "Dormitorio principal", "p": [3.1, 2.6], "y": 176.3, "ir": [["walkin", 2.98, 4.2], ["banosuite", 1.1, 4.2], ["tv", 4.33, 3.2]]}, "walkin": {"n": "Walk-in closet", "p": [2.95, 5.6], "y": -38.7, "ir": [["dormitorio", 2.98, 4.2]]}, "banosuite": {"n": "Baño en suite", "p": [1.15, 4.6], "y": -113.4, "ir": [["dormitorio", 1.1, 4.2]]}, "dorm2": {"n": "Dormitorio 2", "p": [6.6, 4.6], "y": -143.1, "ir": [["tv", 6.8, 3.75]]}, "dorm3": {"n": "Dormitorio 3", "p": [8.1, 4.6], "y": -35.5, "ir": [["tv", 7.95, 3.75]]}, "bano": {"n": "Baño", "p": [6.0, 2.0], "y": 92.2, "ir": [["tv", 6.1, 2.55]]}, "hall": {"n": "Hall de acceso", "p": [15.7, 1.6], "y": -116.6, "ir": [["living", 14.85, 3.1], ["exterior", 16.1, 0.6, 1.0]]}, "logia": {"n": "Logia", "p": [18.1, 1.9], "y": 164.7, "ir": [["cocina", 18.2, 4.2], ["quincho", 19.35, 3.2]]}, "quincho": {"n": "Quincho y estacionamiento", "p": [22.0, 4.4], "y": -127.6, "ir": [["logia", 19.35, 3.2]]}};
+const H=1.55, rad=180/Math.PI;
+const ang=(o,x,y)=>-Math.atan2(y-o.p[1],x-o.p[0])*rad;
+const escenas={};
+for(const [id,a] of Object.entries(A)){
+  escenas[id]={type:'equirectangular',panorama:id+'.webp',yaw:a.y,pitch:-5,hfov:innerWidth<760?80:95,minPitch:-60,maxPitch:60,
+    hotSpots:a.ir.filter(h=>A[h[0]]).map(h=>({yaw:ang(a,h[1],h[2]),pitch:Math.atan2((h[3]??.75)-H,Math.hypot(h[1]-a.p[0],h[2]-a.p[1]))*rad,cssClass:'ir',
+      createTooltipFunc:(d,t)=>{const s=document.createElement('span');s.textContent=t;d.append(s);d.setAttribute('role','button');d.tabIndex=0;d.setAttribute('aria-label','Ir a '+t);d.onkeydown=e=>{if(e.key==='Enter')ir(h[0])}},
+      createTooltipArgs:A[h[0]].n,clickHandlerFunc:()=>ir(h[0])}))};
+}
+const pide=location.hash.slice(1), inicio=A[pide]?pide:Object.keys(A)[0];
+// Carga: cada ambiente se baja una vez; mientras se mira uno, se adelantan los vecinos y después el resto
+const lista={},baja={};
+function traer(id){ return baja[id]??=fetch(id+'.webp').then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>{lista[id]=1;const e=escenas[id];e.panorama=URL.createObjectURL(b);v?.addScene(id,e)}).catch(()=>{delete baja[id]}) }
+let v,turno=0;
+async function adelantar(id){ const t=++turno; const cola=[...A[id].ir.map(h=>h[0]),...Object.keys(A)].filter(k=>A[k]);
+  for(let i=0;i<cola.length;i+=2){ if(t!==turno) return; await Promise.all(cola.slice(i,i+2).map(traer)) } }
+v=pannellum.viewer('v',{default:{firstScene:inicio,autoLoad:true,sceneFadeDuration:500,minHfov:45,maxHfov:105},scenes:escenas});
+const menu=document.getElementById('menu');
+for(const [id,a] of Object.entries(A)){const b=document.createElement('button');b.textContent=a.n;b.dataset.id=id;b.onclick=()=>ir(id);menu.append(b)}
+const NS='http://www.w3.org/2000/svg',S=(t,o)=>{const e=document.createElementNS(NS,t);for(const k in o)e.setAttribute(k,o[k]);return e};
+const svg=S('svg',{viewBox:'-0.3 -7.9 26.9 13.6'});
+const R=[[0,4.2,1.7,3.3],[1.7,4.2,2.6,3.3],[4.3,3.75,3.1,3.75],[7.4,3.75,3.05,3.75],[0,.7,4.3,3.5],[4.3,.7,2.4,1.85],[6.7,.1,3.75,3.65],[4.3,2.55,2.4,1.2],[10.45,-1.9,4.4,9.4],[14.85,3.75,4.5,3.75],[14.85,.7,1.7,3.05],[16.55,.7,2.8,3.05],[19.35,.7,6.8,6.8]];
+for(const [x,y,w,h] of R) svg.append(S('rect',{class:'r',x,y:-(y+h),width:w,height:h}));
+for(const [id,a] of Object.entries(A)){const g=S('g',{'data-id':id,tabindex:0,role:'button','aria-label':a.n});g.append(S('circle',{cx:a.p[0],cy:-a.p[1],r:.36}),S('circle',{cx:a.p[0],cy:-a.p[1],r:.9,style:'fill:transparent'}));const t=S('title',{});t.textContent=a.n;g.append(t);g.onclick=()=>ir(id);g.onkeydown=e=>{if(e.key==='Enter')ir(id)};svg.append(g)}
+document.getElementById('plano').append(svg);
+function marca(id){document.getElementById('amb').textContent=A[id].n;
+  for(const b of menu.children){const on=b.dataset.id===id;b.setAttribute('aria-current',on);if(on)b.scrollIntoView({inline:'center',block:'nearest'})}
+  for(const g of svg.querySelectorAll('g')) g.dataset.on=g.dataset.id===id?1:0}
+let pedido=null;
+async function ir(id){ if(v.getScene()===id) return; pedido=id;
+  if(!lista[id]){ turno++; const b=menu.querySelector(`[data-id=${id}]`); b.classList.add('esp'); await traer(id); b.classList.remove('esp') }
+  if(pedido===id&&v.getScene()!==id) v.loadScene(id); }
+v.on('scenechange',id=>marca(id)); marca(inicio);
+v.on('load',()=>adelantar(v.getScene()));
+addEventListener('hashchange',()=>{const id=location.hash.slice(1);if(A[id])ir(id)});
+</script></body></html>
