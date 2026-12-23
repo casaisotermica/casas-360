@@ -47,7 +47,7 @@ header img{height:clamp(46px,7vh,68px);width:auto;display:block}
 <div class="vel"></div>
 <header><img src="portada/img/logo.png" alt="Casa Isotérmica Inmobiliaria"><a class="wa" href="https://wa.me/56991416523" target="_blank" rel="noopener">Consulta</a></header>
 <div class="tit fin"><h1>Loteo Alta Vista</h1><p>Coyhaique · Recorre las casas isotérmicas por dentro</p></div>
-<div class="guia fin" id="guia" role="status">Toca un punto para entrar a la casa</div>
+<div class="guia fin" id="guia" role="status">Toca un punto para recorrer la casa</div>
 <button id="saltar" type="button">Saltar</button>
 <div class="cred">Vista del loteo: imagen 3D referencial. Satélite: <a href="https://cloudless.eox.at" target="_blank" rel="noopener">EOxCloudless</a> de EOX (Copernicus Sentinel 2016 modificado), <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, editado</div>
 <script>
@@ -57,7 +57,7 @@ const N=[['n1200',1200e3,1960,1740,0,0],['n240',240e3,1960,1740,0,0],['n48',48e3
 const CASAS=[['Los Ñires','los-nires/',77.8,-261.9,''],['Nueva Coyhaique',null,26.9,-272.1,'izq nc'],['Baguales',null,260.1,-8.8,'bg']];
 const mapa=document.getElementById('mapa'),raiz=document.documentElement;
 const im=N.map((n,i)=>{const e=new Image();e.alt='';e.src='portada/aereo/'+n[0]+'.webp';e.style.width=n[2]+'px';e.style.height=n[3]+'px';e.style.zIndex=0;if(i){const g='#0000,#000 16%,#000 84%,#0000';if(i<5||1){e.style.maskImage=e.style.webkitMaskImage=`linear-gradient(90deg,${g}),linear-gradient(${g})`;e.style.maskComposite='intersect';e.style.webkitMaskComposite='source-in'}}mapa.append(e);return e});
-const pins=CASAS.map(c=>{const a=document.createElement(c[1]?'a':'button');if(c[1])a.href=c[1];a.className='pin fin '+c[4]+(c[1]?'':' pr');a.innerHTML='<i></i><b>'+c[0]+'</b>';if(!c[1])a.onclick=()=>{guia.textContent='El recorrido de '+c[0]+' está en preparación';clearTimeout(a.t);a.t=setTimeout(()=>guia.textContent='Toca un punto para entrar a la casa',3500)};mapa.append(a);return a});
+const pins=CASAS.map(c=>{const a=document.createElement(c[1]?'a':'button');if(c[1])a.href=c[1];a.className='pin fin '+c[4]+(c[1]?'':' pr');a.innerHTML='<i></i><b>'+c[0]+'</b>';if(!c[1])a.onclick=()=>{guia.textContent='El recorrido de '+c[0]+' está en preparación';clearTimeout(a.t);a.t=setTimeout(()=>guia.textContent='Toca un punto para recorrer la casa',3500)};mapa.append(a);return a});
 // encuadre final: las tres casas a la vista y sin salir de la imagen de detalle
 function meta(){const w=innerWidth,h=innerHeight,arr=document.querySelector('.tit').getBoundingClientRect().bottom+34,aba=h-150;
  let e=Math.min((w-(w<700?130:460))/234,(aba-arr)/264);e=Math.max(e,w/840,h/840);
