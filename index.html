@@ -75,9 +75,14 @@ pintar({e:e0(),x:0,y:0});
 function bajar(){const D=6800,m=meta(),a=Math.log(e0()),b=Math.log(m.e);let t0;
  const paso=t=>{if(hecho)return;t0??=t;const u=Math.min(1,(t-t0)/D),s=u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2,q=u*.35+s*.65;const e=Math.exp(a+(b-a)*q),k=Math.min(1,Math.pow(e/m.e,.6));pintar({e,x:m.x*k+0,y:m.y*k});u<1?requestAnimationFrame(paso):fin()};requestAnimationFrame(paso)}
 document.fonts?.ready.then(()=>{if(hecho)pintar(meta())});saltar.onclick=fin;addEventListener('resize',()=>{if(hecho)pintar(meta())});
-let visto=false;try{visto=sessionStorage.getItem('v')||location.hash==='#loteo';sessionStorage.setItem('v',1)}catch(e){}
-if(visto||matchMedia('(prefers-reduced-motion:reduce)').matches)fin();
-else Promise.race([Promise.allSettled(im.map(i=>i.decode())),new Promise(r=>setTimeout(r,6000))]).then(()=>setTimeout(()=>{if(!hecho)bajar()},500));
+// El vuelo desde lejos se ve siempre al entrar. Solo se salta al volver desde una casa con "Ver loteo"
+const vuelve=location.hash==='#loteo';if(vuelve)history.replaceState(null,'',location.pathname);
+// Con animaciones desactivadas en el equipo (ahorro de batería): tres vistas fijas en vez del vuelo
+function pasos(){const m=meta(),E=[e0(),innerWidth/60e3,m.e];let i=0;const da=()=>{if(hecho)return;if(i===2)return fin();const e=E[i++],k=Math.min(1,Math.pow(e/m.e,.6));pintar({e,x:m.x*k,y:m.y*k});setTimeout(da,1300)};da()}
+const lista=n=>Promise.allSettled(im.slice(0,n).map(i=>i.decode()));
+if(vuelve)fin();
+else lista(1).then(()=>Promise.race([lista(6),new Promise(r=>setTimeout(r,12000))])).then(()=>setTimeout(()=>{if(!hecho)matchMedia('(prefers-reduced-motion:reduce)').matches?pasos():bajar()},500));
+addEventListener('pageshow',e=>{if(e.persisted){hecho=true;fin()}});
 window.__p=pintar;window.__m=meta;window.__e0=e0;
 </script>
 </body>
