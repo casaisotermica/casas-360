@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Casa Baguales · Recorrido 360</title>
+<meta name="claude:search" content="Recorrido virtual 360 de la Casa Baguales. Se gira cada ambiente arrastrando y se pasa de uno a otro con flechas, con el menú de ambientes o con el plano. Tour virtual, showroom, panorama interactivo.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.css">
+<style>
+:root{--n:#17130f;--c:#f4efe8;--a:#c98f4e}
+html,body{margin:0;height:100%;background:var(--n);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--c);overflow:hidden}
+#v{position:fixed;inset:0}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<div id="v"></div>
+<style>
+.t{position:fixed;left:58px;top:10px;z-index:5;text-shadow:0 1px 6px #000a;pointer-events:none}
+.t small{display:block;font-size:12px;opacity:.9}
+.t b{font-family:Georgia,serif;font-weight:400;font-size:25px;line-height:1.15}
+.wa{position:fixed;right:14px;top:12px;z-index:5;background:var(--c);color:var(--n);text-decoration:none;font-size:14px;padding:9px 14px;border-radius:22px}
+.m{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;gap:6px;overflow-x:auto;padding:10px 14px 14px;background:linear-gradient(#17130f00,#17130fcc);scrollbar-width:none}
+.m::-webkit-scrollbar{display:none}
+.m button{flex:none;border:1px solid #f4efe855;border-radius:20px;background:#17130fb8;color:var(--c);font:inherit;font-size:14px;padding:9px 14px;cursor:pointer}
+.m button[aria-current=true]{background:var(--c);color:var(--n);border-color:var(--c)}
+.m button.esp{border-color:var(--a);animation:e 1s infinite alternate}@keyframes e{to{opacity:.55}}
+.p{position:fixed;right:14px;bottom:74px;z-index:5;width:min(290px,27vw);background:#17130fc9;border-radius:10px;padding:10px}
+.p svg{display:block;width:100%;height:auto}
+.p .r{fill:#f4efe81a;stroke:#f4efe8aa;stroke-width:.13}
+.p g{cursor:pointer}.p circle{fill:var(--c)}.p g[data-on="1"] circle{fill:var(--a);r:.85px}
+.p g:hover circle{fill:var(--a)}
+@media(max-width:760px){.t b{font-size:21px}.wa{top:auto;bottom:70px}}
+.p .con{fill:var(--a);opacity:.5;pointer-events:none}
+.p .x{display:none}
+@media(max-width:760px),(max-height:480px){
+.p{top:58px;bottom:auto;right:14px;width:min(156px,42vw);padding:7px;box-sizing:border-box;cursor:pointer}
+.p:not(.g) g{pointer-events:none}
+.p.g{width:min(calc(100vw - 28px),calc((100dvh - 190px)*2));padding:12px 12px 6px;background:#17130ff0}
+.p.g .x{display:block;border:0;background:none;color:var(--c);font:inherit;font-size:15px;width:100%;padding:10px 0;cursor:pointer}
+}
+@media(max-height:480px) and (min-width:761px){.p{top:100px}.lo{top:56px}}
+.ir{width:46px;height:46px;margin:0;border-radius:50%;background:#17130fb0;border:2px solid var(--c);box-sizing:border-box;cursor:pointer}
+.ir::before{content:"";position:absolute;left:14px;top:17px;width:12px;height:12px;border:solid var(--c);border-width:3px 0 0 3px;transform:rotate(45deg);box-sizing:border-box}
+.ir span{position:absolute;top:50px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:13px;background:#17130fc9;padding:4px 9px;border-radius:12px}
+.lo{position:fixed;right:14px;top:56px;z-index:5;background:#17130fb8;color:var(--c);border:1px solid #f4efe855;text-decoration:none;font-size:14px;padding:8px 13px;border-radius:22px;display:none}
+@media(max-width:760px){.lo{top:12px}}
+button:focus-visible,a:focus-visible{outline:3px solid var(--a);outline-offset:2px}
+</style>
+<div class="t"><small>Casa Baguales</small><b id="amb"></b></div>
+<a class="wa" href="https://wa.me/56991416523" target="_blank" rel="noopener">Consulta +56 9 9141 6523</a>
+<a class="lo" id="lo" href="../#loteo">← Ver loteo</a>
+<script>if(/github\.io$/.test(location.hostname))document.getElementById("lo").style.display="block"</script>
+<div class="p" id="plano" aria-label="Plano de la casa"></div>
+<nav class="m" id="menu" aria-label="Ambientes"></nav>
+<script src="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.js"></script>
+<script>
+// AMBIENTES: nombre, punto de cámara (metros), hacia dónde mira al entrar, pasos a otros ambientes [destino, x, y, altura]
+const A={"exterior": {"n": "Exterior · Acceso", "p": [-9.5, 15.0], "y": -5.7, "ir": [["hall", 2.5, 13.0, -1.0], ["estacionamiento", 3.0, 28.5, -0.6]], "t": -4}, "estacionamiento": {"n": "Estacionamiento", "p": [7.4, 34.5], "y": 96.1, "ir": [["exterior", 0.5, 31.5, 0.9], ["hall", 3.5, 24.6, 0.35]], "t": -2}, "terraza": {"n": "Terraza", "p": [8.0, -0.2], "y": -151.4, "ir": [["comedor", 9.25, 2.4, 1.0], ["cocina", 6.05, 2.4, 1.0], ["quincho", 1.85, 2.4, 1.0]], "t": 1}, "hall": {"n": "Hall de acceso", "p": [2.7, 11.9], "y": 141.3, "ir": [["exterior", 2.5, 12.95, 1.1], ["quincho", 0.72, 10.1, 1.45], ["bano3", 1.4, 10.1, 0.75], ["living", 4.2, 11.2, 1.0]], "q": [2.1, 11.7]}, "living": {"n": "Living", "p": [8.6, 10.6], "y": -33.2, "ir": [["hall", 4.2, 11.2, 1.1], ["sala", 7.45, 12.4, 1.0], ["comedor", 9.4, 7.9, 0.8]], "q": [10.4, 10.5]}, "comedor": {"n": "Comedor", "p": [8.1, 6.6], "y": 57.5, "ir": [["living", 9.6, 8.3, 0.8], ["cocina", 7.45, 3.6, 0.7], ["terraza", 9.25, 2.4, 1.1]], "q": [9.3, 5.9]}, "cocina": {"n": "Cocina", "p": [8.0, 3.2], "y": -137.6, "ir": [["comedor", 8.3, 6.4, 0.6], ["terraza", 6.05, 2.4, 1.1]]}, "quincho": {"n": "Quincho", "p": [1.0, 6.6], "y": 48.2, "ir": [["hall", 0.9, 7.95, 1.1], ["terraza", 1.85, 2.4, 1.1]], "q": [2.1, 5.2]}, "sala": {"n": "Sala de estar", "p": [6.6, 13.6], "y": -113.6, "ir": [["living", 7.45, 12.3, 0.4], ["bano2", 5.95, 16.96, 1.35], ["dorm2", 6.6, 18.25, 0.75], ["dormitorio", 7.25, 16.9, 1.45], ["dorm3", 7.25, 15.7, 0.6]], "q": [5.7, 13.2]}, "dormitorio": {"n": "Dormitorio principal", "p": [8.75, 16.85], "y": -98.9, "ir": [["sala", 7.25, 16.9, 1.1], ["walkin", 7.75, 21.2, 1.0]], "q": [9.1, 18.7]}, "walkin": {"n": "Walk-in closet", "p": [8.0, 22.7], "y": -0.0, "ir": [["bano", 7.25, 22.8, 1.1], ["dormitorio", 7.75, 21.3, 0.8]], "q": [9.1, 22.7]}, "bano": {"n": "Baño principal", "p": [6.6, 22.75], "y": -143.8, "ir": [["walkin", 7.25, 22.8, 1.1]], "t": -10, "q": [5.7, 23.2]}, "dorm2": {"n": "Dormitorio 2", "p": [4.75, 18.7], "y": -55.2, "ir": [["sala", 6.6, 18.25, 1.1]], "t": -10, "q": [5.7, 20.0]}, "dorm3": {"n": "Dormitorio 3", "p": [8.5, 15.7], "y": 76.8, "ir": [["sala", 7.25, 15.7, 1.1]], "t": -10, "q": [9.1, 14.4]}, "bano2": {"n": "Segundo baño", "p": [5.35, 16.85], "y": 109.8, "ir": [["sala", 5.95, 16.96, 1.1]], "t": -8, "q": [5.1, 16.3]}, "bano3": {"n": "Baño de visitas", "p": [2.45, 9.35], "y": 99.9, "ir": [["hall", 1.65, 9.2, 1.1]], "t": -14, "q": [2.3, 9.15]}};
+const H=1.55, rad=180/Math.PI;
+const ang=(o,x,y)=>-Math.atan2(y-o.p[1],x-o.p[0])*rad;
+const caras=id=>[0,1,2,3,4,5].map(i=>`${id}/${i}.webp?v=1`);   // frente, derecha, atrás, izquierda, techo, piso
+const escenas={};
+for(const [id,a] of Object.entries(A)){
+  escenas[id]={type:'cubemap',cubeMap:caras(id),yaw:a.y,pitch:a.t??-5,hfov:innerWidth<760?(a.t?72:66):(a.t?92:82),minPitch:-65,maxPitch:65,
+    hotSpots:a.ir.filter(h=>A[h[0]]).map(h=>({yaw:ang(a,h[1],h[2]),pitch:Math.atan2((h[3]??.75)-H,Math.hypot(h[1]-a.p[0],h[2]-a.p[1]))*rad,cssClass:'ir',
+      createTooltipFunc:(d,t)=>{const s=document.createElement('span');s.textContent=t;d.append(s);d.setAttribute('role','button');d.tabIndex=0;d.setAttribute('aria-label','Ir a '+t);d.onkeydown=e=>{if(e.key==='Enter')ir(h[0])}},
+      createTooltipArgs:A[h[0]].n,clickHandlerFunc:()=>ir(h[0])}))};
+}
+const pide=location.hash.slice(1), inicio=A[pide]?pide:Object.keys(A)[0];
+// Carga: cada ambiente se baja una vez; mientras se mira uno, se adelantan los vecinos y después el resto
+const lista={},baja={};
+function traer(id){ return baja[id]??=Promise.all(caras(id).map(u=>fetch(u).then(r=>{if(!r.ok)throw 0;return r.blob()}))).then(b=>{lista[id]=1;const e=escenas[id];e.cubeMap=b.map(x=>URL.createObjectURL(x));v?.addScene(id,e)}).catch(()=>{delete baja[id]}) }
+let v,turno=0;
+async function adelantar(id){ const t=++turno; const cola=[...A[id].ir.map(h=>h[0]),...Object.keys(A)].filter(k=>A[k]);
+  for(let i=0;i<cola.length;i+=2){ if(t!==turno) return; await Promise.all(cola.slice(i,i+2).map(traer)) } }
+v=pannellum.viewer('v',{default:{firstScene:inicio,autoLoad:true,sceneFadeDuration:500,minHfov:40,maxHfov:95},scenes:escenas});
+const menu=document.getElementById('menu');
+for(const [id,a] of Object.entries(A)){const b=document.createElement('button');b.textContent=a.n;b.dataset.id=id;b.onclick=()=>ir(id);menu.append(b)}
+const NS='http://www.w3.org/2000/svg',S=(t,o)=>{const e=document.createElementNS(NS,t);for(const k in o)e.setAttribute(k,o[k]);return e};
+const svg=S('svg',{viewBox:'-1.6 -3.9 35.2 17.9'});
+const R=[[0, 2.4, 4.2, 5.55], [4.2, 2.4, 6.7, 5.55], [0, 7.95, 1.65, 2.4], [1.65, 7.95, 1.3, 2.4], [2.95, 7.95, 4.7, 2.4], [0, 10.35, 4.2, 2.6], [4.2, 10.35, 3.45, 1.6], [7.65, 7.95, 5.6, 5.0], [4.2, 11.95, 3.05, 3.05], [4.2, 15, 1.75, 2.55], [5.95, 15, 1.3, 3.25], [4.2, 18.25, 3.05, 3.95], [4.2, 22.2, 3.05, 1.95], [7.25, 12.95, 3.65, 3.35], [7.25, 16.3, 3.65, 4.95], [7.25, 21.25, 3.65, 2.9], [3, 24.15, 8.2, 6.05], [0.24, -0.9, 10.5, 3.3]];
+for(const [x,y,w,h] of R) svg.append(S('rect',{class:'r',x:y,y:x,width:h,height:w}));
+for(const [id,a] of Object.entries(A)){const g=S('g',{'data-id':id,tabindex:0,role:'button','aria-label':a.n});g.append(S('circle',{cx:Math.min((a.q||a.p)[1],32.4),cy:Math.max((a.q||a.p)[0],-3.2),r:.62}),S('circle',{cx:Math.min((a.q||a.p)[1],32.4),cy:Math.max((a.q||a.p)[0],-3.2),r:1.3,style:'fill:transparent'}));const t=S('title',{});t.textContent=a.n;g.append(t);g.onclick=()=>ir(id);g.onkeydown=e=>{if(e.key==='Enter')ir(id)};svg.append(g)}
+document.getElementById('plano').append(svg);
+// Cono: hacia dónde se está mirando. En teléfono el plano se agranda al tocarlo y se elige el ambiente más cercano al dedo
+const cono=S('path',{class:'con',d:'M0 0L4.4 -3.08A5.37 5.37 0 0 1 4.4 3.08Z'});svg.insertBefore(cono,svg.querySelector('g'));
+const caja=document.getElementById('plano'),chico=matchMedia('(max-width:760px),(max-height:480px)');
+const cer=document.createElement('button');cer.className='x';cer.type='button';cer.textContent='Cerrar plano';caja.append(cer);
+cer.onclick=e=>{e.stopPropagation();caja.classList.remove('g')};
+caja.addEventListener('click',e=>{if(!chico.matches)return;e.stopPropagation();if(!caja.classList.contains('g')){caja.classList.add('g');return}
+  let m=null,d=1e9;for(const g of svg.querySelectorAll('g')){const r=g.firstChild.getBoundingClientRect(),q=Math.hypot(r.x+r.width/2-e.clientX,r.y+r.height/2-e.clientY);if(q<d){d=q;m=g}}
+  if(m&&d<60){caja.classList.remove('g');ir(m.dataset.id)}},true);
+let pc='';function girar(){const g=svg.querySelector('g[data-on="1"]');if(g&&v.getScene()===g.dataset.id){const c=g.firstChild,k=`translate(${c.getAttribute('cx')} ${c.getAttribute('cy')}) rotate(${((v.getYaw()||0)+90).toFixed(1)})`;if(k!==pc)cono.setAttribute('transform',pc=k)}requestAnimationFrame(girar)}requestAnimationFrame(girar);
+function marca(id){document.getElementById('amb').textContent=A[id].n;
+  for(const b of menu.children){const on=b.dataset.id===id;b.setAttribute('aria-current',on);if(on)b.scrollIntoView({inline:'center',block:'nearest'})}
+  for(const g of svg.querySelectorAll('g')) g.dataset.on=g.dataset.id===id?1:0}
+let pedido=null;
+async function ir(id){ if(v.getScene()===id) return; pedido=id;
+  if(!lista[id]){ turno++; const b=menu.querySelector(`[data-id=${id}]`); b.classList.add('esp'); await traer(id); b.classList.remove('esp') }
+  if(pedido===id&&v.getScene()!==id) v.loadScene(id); }
+v.on('scenechange',id=>marca(id)); marca(inicio);
+v.on('load',()=>adelantar(v.getScene()));
+addEventListener('hashchange',()=>{const id=location.hash.slice(1);if(A[id])ir(id)});
+</script></body></html>
