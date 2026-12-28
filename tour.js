@@ -13,5 +13,6 @@ const ir0=ir;ir=id=>ir0(tarde&&V.includes(id)?id+'_v':id);
 bt.onclick=async()=>{const s=base(v.getScene());if(!V.includes(s))return;tarde=!tarde;const d=tarde?s+'_v':s,p=[v.getPitch(),v.getYaw(),v.getHfov()];bt.disabled=true;await traer(d);bt.disabled=false;v.loadScene(d,...p);pinta(s)};
 function pinta(s){bt.hidden=!V.includes(s);bt.lastChild.textContent=tarde?'Ver de día':'Ver al atardecer';bt.classList.toggle('n',tarde);
  $('wa').href=WA(`Hola, me interesa la Casa ${C.n} (lote ${C.l}). Estoy viendo el recorrido 360, en: ${A[s].n}.`)}
+let an=innerWidth;addEventListener('resize',()=>{if(innerWidth!==an){an=innerWidth;v.setHfov(fov(A[base(v.getScene())]))}});
 const m0=marca;marca=id=>{id=base(id);m0(id);pinta(id)};marca(v.getScene()||inicio);
 }

@@ -30,25 +30,25 @@ h1 span{display:block}h1 span+span{color:var(--am)}
 .pin i::after{content:"";position:absolute;left:-4px;bottom:-5px;width:11px;height:11px;border-radius:50%;background:var(--am);box-shadow:0 0 0 3px #17191b99}
 .pin b{position:absolute;left:36px;top:-79px;background:var(--gr);color:#fff;border-radius:6px;padding:7px 14px 8px;white-space:nowrap;font-weight:500;font-size:22px;line-height:1.1;box-shadow:0 5px 16px #0007}
 .pin b small{display:block;font-weight:400;font-size:15px;margin-top:2px}
-.pin.iz b{left:auto;right:36px}.pin.ar b{left:-29px;top:-148px}
+.pin.iz b{left:auto;right:36px}.pin.ab b{left:-29px;right:auto;top:12px}.pin.ar b{left:-29px;top:-148px}
 .pin:hover,.pin:focus-visible,.pin.ac{z-index:6}
 .pin:hover .o,.pin:focus-visible .o,.pin.ac .o{transform:scale(1.14)}.pin:hover b,.pin:focus-visible b,.pin.ac b{background:var(--am);color:var(--gr)}
 @keyframes o{0%{transform:scale(.92);opacity:1}100%{transform:scale(1.7);opacity:0}}
-.cs{position:fixed;z-index:4;right:var(--mg);bottom:30px;display:flex;gap:14px}
-.cs a{width:min(222px,18vw);color:#fff;text-decoration:none;background:var(--gr);border-radius:8px;overflow:hidden;display:block;box-shadow:0 8px 26px #0007}
-.cs img{width:100%;aspect-ratio:2.1;object-fit:cover;display:block}
-.cs div{padding:10px 14px 13px;font-size:16px;line-height:1.35}
-.cs strong{display:flex;justify-content:space-between;font-size:20px;font-weight:500;margin-bottom:3px}.cs strong::after{content:"→";color:var(--am)}
-.cs a:hover,.cs a:focus-visible{outline:3px solid var(--am);outline-offset:0}
-.cr{position:fixed;z-index:4;left:var(--mg);bottom:calc(10px + env(safe-area-inset-bottom));font-size:12px;color:#fffd;text-shadow:0 1px 3px #000}.cr a{color:inherit}
-.fin{opacity:0;visibility:hidden;transition:opacity .7s}.listo .fin{opacity:1;visibility:visible}
-#saltar{position:fixed;z-index:6;right:var(--mg);bottom:calc(30px + env(safe-area-inset-bottom));background:#17191bd9;border:0;color:#fff;font:500 17px Jost,sans-serif;padding:12px 20px;border-radius:6px;cursor:pointer}.listo #saltar{display:none}
+.cs{--f:92px;position:fixed;z-index:4;left:0;right:0;bottom:0;height:var(--f);background:var(--gr);display:grid;grid-template-columns:repeat(3,1fr);padding:0 calc(var(--mg) - 14px)}
+.cs a{color:#fff;text-decoration:none;display:flex;align-items:center;gap:14px;padding:0 14px;min-width:0;font-size:16px;line-height:1.35;transition:background .15s}
+.cs a+a{border-left:1px solid #ffffff24}
+.cs img{width:92px;height:62px;object-fit:cover;border-radius:5px;flex:none}
+.cs strong{display:block;font-size:20px;font-weight:500;line-height:1.2}
+.cs a:hover,.cs a:focus-visible,.cs a.ac{background:var(--am);color:var(--gr);outline:0}
+.cr{position:fixed;z-index:4;left:var(--mg);bottom:calc(100px + env(safe-area-inset-bottom));font-size:12px;color:#fffd;text-shadow:0 1px 3px #000}.cr a{color:inherit}
+.fin{opacity:0;visibility:hidden;transition:opacity .7s}.listo .fin,.vol .cs{opacity:1;visibility:visible}
+#saltar{position:fixed;z-index:6;right:var(--mg);bottom:calc(110px + env(safe-area-inset-bottom));background:#17191bd9;border:0;color:#fff;font:500 17px Jost,sans-serif;padding:12px 20px;border-radius:6px;cursor:pointer}.listo #saltar{display:none}
 :focus-visible{outline:3px solid #fff;outline-offset:3px}
 @media(max-width:700px){header{padding-top:calc(16px + env(safe-area-inset-top))}.logo{height:50px}.wa{font-size:17px;padding:12px 17px}.tit{top:calc(82px + env(safe-area-inset-top))}h1{font-size:min(11.4vw,46px)}.tit p{font-size:18px;margin-top:8px}
-.cs{left:0;right:0;bottom:calc(32px + env(safe-area-inset-bottom));padding:0 16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:16px;scrollbar-width:none;gap:10px}.cs::-webkit-scrollbar{display:none}.cs a{flex:0 0 212px;width:auto;scroll-snap-align:start}.cs img{aspect-ratio:2.35}.cs div{padding:8px 12px 11px;font-size:15px}.cs strong{font-size:19px;margin-bottom:1px}
+.cs{--f:calc(80px + env(safe-area-inset-bottom));padding:0 0 env(safe-area-inset-bottom)}.cs img,.cs .x{display:none}.cs a{padding:0 6px;justify-content:center;text-align:center;font-size:14px}.cs strong{font-size:16px;line-height:1.15;margin-bottom:2px}.cr{bottom:calc(86px + env(safe-area-inset-bottom))}#saltar{bottom:calc(96px + env(safe-area-inset-bottom))}
 .pin b{font-size:18px;top:-70px;left:28px;padding:6px 11px}.pin b small{font-size:14px}.pin.iz b{right:28px}.pin .o,.pin .o svg{width:46px;height:46px}.pin .o{left:-23px;top:-72px}.pin.ab b{left:-22px;right:auto;top:11px}}
-@media(max-height:620px) and (min-width:701px){.cs img{display:none}}
-@media(max-height:480px){.cs,.tit p{display:none}.logo{height:48px}.tit{left:calc(var(--mg) + 196px);top:calc(20px + env(safe-area-inset-top))}h1{font-size:24px;line-height:1.05}.pin b{font-size:17px;padding:5px 10px 6px;top:-68px;left:26px}.pin b small{font-size:13px}.pin .o,.pin .o svg{width:42px;height:42px}.pin .o{left:-21px;top:-68px}.pin.ar b{top:-120px;left:-21px}.pin.iz b{left:auto;right:26px}}
+@media(min-width:701px) and (max-width:1080px){.cs img{display:none}.cs strong{font-size:18px}.cs a{font-size:15px}}
+@media(max-height:480px){.tit p,.cs img{display:none}.cs{--f:48px}.cs a{font-size:0;justify-content:center}.cs strong{font-size:17px}.cr{bottom:54px}#saltar{bottom:60px}.logo{height:48px}.tit{left:calc(var(--mg) + 196px);top:calc(20px + env(safe-area-inset-top))}h1{font-size:24px;line-height:1.05}.pin b{font-size:17px;padding:5px 10px 6px;top:-68px;left:26px}.pin b small{font-size:13px}.pin .o,.pin .o svg{width:42px;height:42px}.pin .o{left:-21px;top:-68px}.pin.ar b{top:-120px;left:-21px}.pin.iz b{left:auto;right:26px}}
 @media(max-width:700px){.cr{max-width:calc(100vw - 150px)}.listo .cr{max-width:none}}
 @media(prefers-reduced-motion:reduce){.pin .o::before{animation:none}}
 </style></head><body>
@@ -60,15 +60,15 @@ h1 span{display:block}h1 span+span{color:var(--am)}
 <div class="cr"><span id="c1">Satélite: <a href="https://cloudless.eox.at" target="_blank" rel="noopener">EOxCloudless</a> de EOX (Copernicus Sentinel 2016 modificado), <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, editado</span></div>
 <script src="casas.js?v=1"></script>
 <script>
-const EM=`<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="28 27 786 786"><circle cx="421" cy="420" r="393" fill="#FFEC0F"/><g fill="none" stroke="#111" stroke-width="23" stroke-linecap="round" stroke-linejoin="round"><path class="sol" d="M334 152L377 241M231 235L309 298M178 354L272 376M171 480L266 458M226 599L303 536M327 680L372 591"/><path class="frio" d="M470 193V632M410 211L470 272L527 211M413 609L470 548L529 609M474 412L640 295M594 252L580 338L656 354M474 414L646 530M598 570L580 485L657 464"/></g><path d="M418 302A121.500 121.500 0 0 0 418 545Z" fill="#111"/></svg>`,mv=innerWidth<=700&&innerHeight>innerWidth,P=mv?{"bg": [0.8196, 0.4924, 501], "ni": [0.4685, 0.6134, 227], "nc": [0.1867, 0.6392, 209]}:{"bg": [0.8291, 0.5813, 375], "ni": [0.3079, 0.7912, 179], "nc": [0.1259, 0.7921, 182]},RW=mv?1080/2340:16/9,$=i=>document.getElementById(i),raiz=document.documentElement;
+const EM=`<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="28 27 786 786"><circle cx="421" cy="420" r="393" fill="#FFEC0F"/><g fill="none" stroke="#111" stroke-width="23" stroke-linecap="round" stroke-linejoin="round"><path class="sol" d="M334 152L377 241M231 235L309 298M178 354L272 376M171 480L266 458M226 599L303 536M327 680L372 591"/><path class="frio" d="M470 193V632M410 211L470 272L527 211M413 609L470 548L529 609M474 412L640 295M594 252L580 338L656 354M474 414L646 530M598 570L580 485L657 464"/></g><path d="M418 302A121.500 121.500 0 0 0 418 545Z" fill="#111"/></svg>`,mv=innerWidth/innerHeight<1.25,P=mv?{"bg": [0.8196, 0.4924, 501], "ni": [0.4685, 0.6134, 227], "nc": [0.1867, 0.6392, 209]}:{"bg": [0.8291, 0.5813, 375], "ni": [0.3079, 0.7912, 179], "nc": [0.1259, 0.7921, 182]},RW=mv?1080/2340:16/9,$=i=>document.getElementById(i),raiz=document.documentElement;
 $('wa').href=WA('Hola, estoy viendo el recorrido 360 del Loteo Alta Vista y me gustaría recibir más información.');
 // casas: puntos y tarjetas
 const K={'los-nires':['ni',''],'nueva-coyhaique':['nc',mv?'ab':'ar'],'baguales':['bg',mv||innerHeight<=480?'iz':'']},E={};
 for(const [k,[p,c]] of Object.entries(K)){const d=CASAS[k],a=document.createElement('a');a.className='pin fin '+c;a.href=k+'/';a.innerHTML=`<i></i><span class="o">${EM}</span><b>${d.n}<small>Lote ${d.l}</small></b>`;$('ps').append(a);E[p]=a}
-for(const [k,d] of Object.entries(CASAS)){const a=document.createElement('a');a.href=k+'/';a.innerHTML=`<img src="m/${d.f}.webp" alt=""><div><strong>${d.n}</strong>${d.m}, ${d.d} dorm., ${d.b} baños<br>Entrega: ${d.e}</div>`;a.onpointerenter=a.onfocus=()=>E[K[k][0]].classList.add('ac');a.onpointerleave=a.onblur=()=>E[K[k][0]].classList.remove('ac');$('cs').append(a)}
+for(const [k,d] of Object.entries(CASAS)){const a=document.createElement('a');a.href=k+'/';a.innerHTML=`<img src="m/${d.f}.webp" alt=""><div><strong>${d.n}</strong>${d.m}, ${d.d} dorm.<span class="x">, ${d.b} baños</span><br><span class="x">Entrega: </span>${d.e}</div>`;a.onpointerenter=a.onfocus=()=>E[K[k][0]].classList.add('ac');a.onpointerleave=a.onblur=()=>E[K[k][0]].classList.remove('ac');$('cs').append(a)}
 // vista final (imagen) y vuelo (video): mismo encuadre
 const img=new Image(),vid=document.createElement('video');img.alt='Vista del Loteo Alta Vista con las tres casas';img.src=mv?'m/loteo_v.webp?v=4':'m/loteo_h.webp?v=4';vid.muted=vid.playsInline=true;vid.setAttribute('playsinline','');vid.preload='auto';vid.src=mv?'m/vuelo_v.mp4?v=1':'m/vuelo_h.mp4?v=1';$('fin').append(vid,img);
-let r;function u(){const w=innerWidth,h=innerHeight,W=Math.max(w,h*RW),H=W/RW;r={x:(w-W)/2,y:mv?(h-H)*.62:h-H,W,H};for(const e of [img,vid])Object.assign(e.style,{width:W+'px',height:H+'px',left:r.x+'px',top:r.y+'px'});for(const k in E)E[k].style.transform=`translate(${r.x+P[k][0]*W}px,${r.y+P[k][1]*H}px)`}
+let r;function u(){const w=innerWidth,h=innerHeight,W=Math.max(w,h*RW),H=W/RW;f=$('cs').offsetHeight,a=h-f,cl=(v,m,M)=>Math.max(m,Math.min(M,v));r={x:cl(w/2-(P.nc[0]+P.bg[0])/2*W,w-W,0),y:mv?cl(a*.66-H*.575,a-H,0):Math.min(0,a-H*.915),W,H};for(const e of [img,vid])Object.assign(e.style,{width:W+'px',height:H+'px',left:r.x+'px',top:r.y+'px'});for(const k in E)E[k].style.transform=`translate(${r.x+P[k][0]*W}px,${r.y+P[k][1]*H}px)`}
 // satélite: [archivo, metros de ancho, px, px]
 const N=[['m1200',1200e3,1960,1740],['m240',240e3,1960,1740],['m48',48e3,1960,1740],['m10',10e3,1960,1740],['B2400',2400,2000,2000]];
 const im=N.map((n,i)=>{const e=new Image();e.alt='';e.src='portada/aereo/'+n[0]+'.webp?v=3';e.style.width=n[2]+'px';e.style.height=n[3]+'px';if(i){const g='#0000,#000 16%,#000 84%,#0000';e.style.maskImage=e.style.webkitMaskImage=`linear-gradient(90deg,${g}),linear-gradient(${g})`;e.style.maskComposite='intersect';e.style.webkitMaskComposite='source-in'}$('mapa').append(e);return e});
@@ -80,7 +80,7 @@ u();pintar({e:e0(),x:0,y:0});
 // baja desde el satélite hasta donde empieza el video y sigue el vuelo
 function bajar(){const D=5200,m={e:r.W/(mv?1038:1725),x:135,y:-120},a=Math.log(e0()),b=Math.log(m.e);let t0;const v0=(r.x+r.W/2-innerWidth/2)/m.e,v1=(r.y+r.H/2-innerHeight/2)/m.e;m.x-=v0;m.y+=v1;
  const paso=t=>{if(hecho)return;t0??=t;const q=Math.min(1,(t-t0)/D),s=q<.5?2*q*q:1-Math.pow(-2*q+2,2)/2,e=Math.exp(a+(b-a)*(q*.5+s*.5)),k=Math.min(1,Math.pow(e/m.e,.6));pintar({e,x:m.x*k,y:m.y*k});if(q<1)return requestAnimationFrame(paso);
-  if(vid.readyState<3)return fin();vid.className='ve';vid.onended=fin;vid.play().catch(fin);setTimeout(fin,9000)};requestAnimationFrame(paso)}
+  if(vid.readyState<3)return fin();raiz.classList.add('vol');vid.className='ve';vid.onended=fin;vid.play().catch(fin);setTimeout(fin,9000)};requestAnimationFrame(paso)}
 $('saltar').onclick=fin;addEventListener('resize',u);
 const vuelve=location.hash==='#loteo';if(vuelve)history.replaceState(null,'',location.pathname);
 const lista=n=>Promise.allSettled(im.slice(0,n).map(i=>i.decode()));

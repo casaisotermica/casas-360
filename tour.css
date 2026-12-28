@@ -20,10 +20,11 @@ html,body{font-family:Jost,system-ui,sans-serif}
 .p .r{fill:#ffffff14;stroke:#ffffffb8;stroke-width:.08}
 .p circle{fill:#fff}
 .p .con{opacity:.75}
-.ir{width:58px;height:58px;background:var(--a);border:0;box-shadow:0 0 0 6px #ffec0f4d,0 6px 18px #0008}
-.ir::before{left:22px;top:24px;width:15px;height:15px;border-color:var(--n);border-width:3.5px 0 0 3.5px}
-.ir span{top:72px;font-size:17px;font-weight:500;background:var(--n);border-radius:6px;padding:5px 12px 6px}
-.ir:hover{box-shadow:0 0 0 11px #ffec0f59,0 6px 18px #0008}
+.ir{width:34px;height:34px;background:var(--a);border:0;box-shadow:0 0 0 3px #ffec0f40,0 3px 10px #0008}
+.ir::after{content:"";position:absolute;inset:-8px;border-radius:50%}
+.ir::before{left:12.5px;top:14px;width:9px;height:9px;border-color:var(--n);border-width:2.5px 0 0 2.5px}
+.ir span{top:41px;font-size:14px;line-height:1.2;font-weight:500;background:#17191be0;border-radius:4px;padding:3px 8px 4px}
+.ir:hover{box-shadow:0 0 0 7px #ffec0f59,0 3px 10px #0008}
 .pnlm-controls-container{display:none!important}
 .ir span,.pnlm-container{font-family:Jost,sans-serif!important}
 .z{position:fixed;left:22px;bottom:92px;z-index:5;display:grid;background:#17191bd9;border-radius:6px;overflow:hidden}
