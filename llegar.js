@@ -9,7 +9,7 @@ const css=document.createElement('style');css.textContent=`
 #ll{position:fixed;inset:0;z-index:20;background:#1b1e20;color:#fff;display:none;font-family:Jost,system-ui,sans-serif}
 #ll.ab{display:block;outline:0}
 #ll svg.mp{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:hidden}
-#ll .mz img{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform;max-width:none;display:block;user-select:none}#ll .mz img.dl{opacity:0;transition:opacity .5s}
+#ll .mz img{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform;max-width:none;display:block;user-select:none}#ll .mz img.dl{-webkit-mask:linear-gradient(90deg,#0000,#000 14%,#000 86%,#0000),linear-gradient(#0000,#000 14%,#000 86%,#0000);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,#0000,#000 14%,#000 86%,#0000),linear-gradient(#0000,#000 14%,#000 86%,#0000);mask-composite:intersect;opacity:0;transition:opacity .5s}
 #ll .mz .so{position:absolute;inset:0;background:linear-gradient(180deg,#0f1412b8,#0f141200 210px),linear-gradient(0deg,#0f1412a8,#0f141200 170px);pointer-events:none}
 #ll .mz{position:absolute;left:0;top:0;bottom:0;right:430px;overflow:hidden}
 #ll .pn{position:absolute;right:0;top:0;bottom:0;width:430px;background:#17191B;overflow:auto;padding:30px 34px 28px;line-height:1.35}
