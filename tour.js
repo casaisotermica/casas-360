@@ -3,7 +3,7 @@
 const yo=document.body.dataset.casa,C=CASAS[yo],$=i=>document.getElementById(i),base=i=>i.replace(/_v$/,'');
 // menú de casas
 const cb=$('casa'),pn=$('casas');
-pn.innerHTML=`<p>${C.m}, ${C.d} dormitorios, ${C.b} baños<br>Lote ${C.l}. Entrega estimada: ${C.e}</p>`+Object.entries(CASAS).filter(([k])=>k!==yo).map(([k,c])=>`<a href="../${k}/"><img src="../m/${c.f}.webp" alt=""><span>${c.n}</span></a>`).join('')+'<a class="lt" href="../#loteo">Ver el loteo</a>';
+pn.innerHTML=`<p>${C.m}, ${C.d} dormitorios, ${C.b} baños<br>Lote ${C.l}. Entrega estimada: ${C.e}</p>`+Object.entries(CASAS).filter(([k])=>k!==yo).map(([k,c])=>`<a href="../${k}/"><img src="../m/${c.f}.webp" alt=""><span>${c.n}</span></a>`).join('')+'<a class="lt" href="../#loteo">Ver el loteo</a><a class="lt" href="../#como-llegar">Cómo llegar</a>';
 const abre=s=>{pn.hidden=!s;cb.setAttribute('aria-expanded',s)};
 cb.onclick=e=>{e.stopPropagation();abre(pn.hidden)};document.addEventListener('pointerdown',e=>{if(!pn.hidden&&!pn.contains(e.target)&&!cb.contains(e.target))abre(false)});addEventListener('keydown',e=>{if(e.key==='Escape')abre(false)});
 // día y atardecer: la segunda versión de cada exterior está en la carpeta "<ambiente>_v"

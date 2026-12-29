@@ -58,14 +58,14 @@ h1 span{display:block}h1 span+span{color:var(--am)}
 <div id="ps"></div><nav class="cs fin" id="cs" aria-label="Casas"></nav>
 <button id="saltar" type="button">Saltar</button>
 <div class="cr"><span id="c1">Satélite: <a href="https://cloudless.eox.at" target="_blank" rel="noopener">EOxCloudless</a> de EOX (Copernicus Sentinel 2016 modificado), <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, editado</span></div>
-<script src="casas.js?v=1"></script>
+<script src="casas.js?v=3"></script>
 <script>
 const EM=`<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="28 27 786 786"><circle cx="421" cy="420" r="393" fill="#FFEC0F"/><g fill="none" stroke="#111" stroke-width="23" stroke-linecap="round" stroke-linejoin="round"><path class="sol" d="M334 152L377 241M231 235L309 298M178 354L272 376M171 480L266 458M226 599L303 536M327 680L372 591"/><path class="frio" d="M470 193V632M410 211L470 272L527 211M413 609L470 548L529 609M474 412L640 295M594 252L580 338L656 354M474 414L646 530M598 570L580 485L657 464"/></g><path d="M418 302A121.500 121.500 0 0 0 418 545Z" fill="#111"/></svg>`,mv=innerWidth/innerHeight<1.25,P=mv?{"bg": [0.8196, 0.4924, 501], "ni": [0.4685, 0.6134, 227], "nc": [0.1867, 0.6392, 209]}:{"bg": [0.8291, 0.5813, 375], "ni": [0.3079, 0.7912, 179], "nc": [0.1259, 0.7921, 182]},RW=mv?1080/2340:16/9,$=i=>document.getElementById(i),raiz=document.documentElement;
 $('wa').href=WA('Hola, estoy viendo el recorrido 360 del Loteo Alta Vista y me gustaría recibir más información.');
 // casas: puntos y tarjetas
 const K={'los-nires':['ni',''],'nueva-coyhaique':['nc',mv?'ab':'ar'],'baguales':['bg',mv||innerHeight<=480?'iz':'']},E={};
 for(const [k,[p,c]] of Object.entries(K)){const d=CASAS[k],a=document.createElement('a');a.className='pin fin '+c;a.href=k+'/';a.innerHTML=`<i></i><span class="o">${EM}</span><b>${d.n}<small>Lote ${d.l}</small></b>`;$('ps').append(a);E[p]=a}
-for(const [k,d] of Object.entries(CASAS)){const a=document.createElement('a');a.href=k+'/';a.innerHTML=`<img src="m/${d.f}.webp" alt=""><div><strong>${d.n}</strong>${d.m}, ${d.d} dorm.<span class="x">, ${d.b} baños</span><br><span class="x">Entrega: </span>${d.e}</div>`;a.onpointerenter=a.onfocus=()=>E[K[k][0]].classList.add('ac');a.onpointerleave=a.onblur=()=>E[K[k][0]].classList.remove('ac');$('cs').append(a)}
+for(const [k,d] of Object.entries(CASAS)){const a=document.createElement('a');a.href=k+'/';a.innerHTML=`<img src="m/${d.f}.webp?v=3" alt=""><div><strong>${d.n}</strong>${d.m}, ${d.d} dorm.<span class="x">, ${d.b} baños</span><br><span class="x">Entrega: </span>${d.e}</div>`;a.onpointerenter=a.onfocus=()=>E[K[k][0]].classList.add('ac');a.onpointerleave=a.onblur=()=>E[K[k][0]].classList.remove('ac');$('cs').append(a)}
 // vista final (imagen) y vuelo (video): mismo encuadre
 const img=new Image(),vid=document.createElement('video');img.alt='Vista del Loteo Alta Vista con las tres casas';img.src=mv?'m/loteo_v.webp?v=4':'m/loteo_h.webp?v=4';vid.muted=vid.playsInline=true;vid.setAttribute('playsinline','');vid.preload='auto';vid.src=mv?'m/vuelo_v.mp4?v=1':'m/vuelo_h.mp4?v=1';$('fin').append(vid,img);
 let r;function u(){const w=innerWidth,h=innerHeight,W=Math.max(w,h*RW),H=W/RW;f=$('cs').offsetHeight,a=h-f,cl=(v,m,M)=>Math.max(m,Math.min(M,v));r={x:cl(w/2-(P.nc[0]+P.bg[0])/2*W,w-W,0),y:mv?cl(a*.66-H*.575,a-H,0):Math.min(0,a-H*.915),W,H};for(const e of [img,vid])Object.assign(e.style,{width:W+'px',height:H+'px',left:r.x+'px',top:r.y+'px'});for(const k in E)E[k].style.transform=`translate(${r.x+P[k][0]*W}px,${r.y+P[k][1]*H}px)`}
@@ -87,4 +87,4 @@ const lista=n=>Promise.allSettled(im.slice(0,n).map(i=>i.decode()));
 if(vuelve||matchMedia('(prefers-reduced-motion:reduce)').matches)fin();
 else lista(1).then(()=>Promise.race([lista(5),new Promise(r=>setTimeout(r,9000))])).then(()=>setTimeout(()=>{if(!hecho)bajar()},500));
 addEventListener('pageshow',e=>{if(e.persisted)fin()});
-</script><script src="llegar.js?v=1"></script></body></html>
+</script><script src="llegar.js?v=3"></script></body></html>
