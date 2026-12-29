@@ -50,7 +50,7 @@ L.innerHTML=`<div class="mz"><img class="bs" alt="Vista satelital entre Coyhaiqu
 <div class="vi"><button type="button" data-v="todo" aria-pressed="true">Camino completo</button><button type="button" data-v="loteo" aria-pressed="false">Entrada al loteo</button></div></div>
 <div class="pn"><h2>Cómo llegar<span>A 15 minutos de Coyhaique</span></h2>
 <div class="tr"><svg viewBox="0 0 44 10"><path d="M3 5H41" stroke="#FFEC0F" stroke-width="6" stroke-linecap="round"/></svg><span>Camino pavimentado<small>Ruta 243-CH y primer tramo del loteo</small></span><b>7,3 km</b><svg viewBox="0 0 44 10"><path d="M4 5H42" stroke="#FFEC0F" stroke-width="5" stroke-linecap="round" stroke-dasharray=".1 9"/></svg><span>Camino de tierra<small>Dentro del loteo, hasta los lotes</small></span><b>1,4 km</b></div>
-<h3>Acceso controlado</h3><p>Portón con garita. Al llegar se hace un llamado y el portón se abre.</p>
+<h3>Acceso controlado</h3><p>Portón automático de apertura remota, con garita. Al llegar se hace un llamado y el portón se abre a distancia.</p>
 <h3>Qué hay cerca, en auto</h3><dl><dt>Colegios</dt><dd><b>8 km</b></dd><dd class="t">13 min</dd><dt>Plaza de Armas</dt><dd><b>8,7 km</b></dd><dd class="t">15 min</dd><dt>Supermercados</dt><dd><b>9 km</b></dd><dd class="t">15 min</dd><dt>Hospital Regional</dt><dd><b>9 km</b></dd><dd class="t">16 min</dd><dt>Aeropuerto Balmaceda</dt><dd><b>65 km</b></dd><dd class="t">1 hora</dd></dl>
 <h3>Si vienes de Santiago</h3><p>El vuelo directo a Balmaceda dura unas 2 horas y 20 minutos. Desde el aeropuerto hay cerca de una hora en auto hasta el loteo.</p>
 <h3>Para salir el fin de semana</h3><p>La Reserva Nacional Coyhaique está a 5 km de la ciudad y el centro de esquí El Fraile, a 29 km.</p>
