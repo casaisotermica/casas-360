@@ -82,9 +82,9 @@ function bajar(){const D=5200,m={e:r.W/(mv?1038:1725),x:135,y:-120},a=Math.log(e
  const paso=t=>{if(hecho)return;t0??=t;const q=Math.min(1,(t-t0)/D),s=q<.5?2*q*q:1-Math.pow(-2*q+2,2)/2,e=Math.exp(a+(b-a)*(q*.5+s*.5)),k=Math.min(1,Math.pow(e/m.e,.6));pintar({e,x:m.x*k,y:m.y*k});if(q<1)return requestAnimationFrame(paso);
   if(vid.readyState<3)return fin();raiz.classList.add('vol');vid.className='ve';vid.onended=fin;vid.play().catch(fin);setTimeout(fin,9000)};requestAnimationFrame(paso)}
 $('saltar').onclick=fin;addEventListener('resize',u);
-const vuelve=location.hash==='#loteo';if(vuelve)history.replaceState(null,'',location.pathname);
+const vuelve=/^#(loteo|como-llegar)$/.test(location.hash);if(location.hash==='#loteo')history.replaceState(null,'',location.pathname);
 const lista=n=>Promise.allSettled(im.slice(0,n).map(i=>i.decode()));
 if(vuelve||matchMedia('(prefers-reduced-motion:reduce)').matches)fin();
 else lista(1).then(()=>Promise.race([lista(5),new Promise(r=>setTimeout(r,9000))])).then(()=>setTimeout(()=>{if(!hecho)bajar()},500));
 addEventListener('pageshow',e=>{if(e.persisted)fin()});
-</script></body></html>
+</script><script src="llegar.js?v=1"></script></body></html>
