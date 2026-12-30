@@ -87,4 +87,4 @@ const lista=n=>Promise.allSettled(im.slice(0,n).map(i=>i.decode()));
 if(vuelve||matchMedia('(prefers-reduced-motion:reduce)').matches)fin();
 else lista(1).then(()=>Promise.race([lista(5),new Promise(r=>setTimeout(r,9000))])).then(()=>setTimeout(()=>{if(!hecho)bajar()},500));
 addEventListener('pageshow',e=>{if(e.persisted)fin()});
-</script><script src="llegar.js?v=8"></script></body></html>
+</script><script src="llegar.js?v=9"></script></body></html>
